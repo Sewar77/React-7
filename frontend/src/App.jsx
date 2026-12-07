@@ -6,6 +6,7 @@ import Header from "./components/Header/Header";
 import Paragraph from "./components/Text/Paragraph";
 import Grid from "./components/Grid/Grid";
 import Myinformation from "./components/Text/Information";
+import ReadData from "./components/Data/ReadData";
 function App() {
   // js
   const info = [
@@ -20,29 +21,26 @@ function App() {
   const s = "raneem";
   return (
     <>
-      {/* html */}
-      <Header />
+      <Greeting />
+      <ReadData />
+      {/* <Header />
       <Greeting name={s} />
       {/* props */}
       {/* self closed */}
-
-      <div
+      {/* <div
         className="flex flex-row gap-3 flex-nowrap justify-center
 "
       >
-        
         <ClickMe />
         <Disabled />
       </div>
       <Paragraph />
-
       <div className="my-[20px] p-3">
         <Myinformation name="sewar" age={322} major={"ssss"} car={true} />
       </div>
-
       <div>
         <Grid />
-      </div>
+      </div> */}
     </>
   );
 }
