@@ -3,6 +3,8 @@ import Home from "./Pages/Home";
 import Register from "./components/Auth/Register";
 import Login from "./components/Auth/Login";
 import { Toaster } from "react-hot-toast";
+import Contact from "./components/Contact/Contact";
+import AdminDashboard from "./components/Admin/AdminDashboard";
 function App() {
   return (
     <>
@@ -12,6 +14,8 @@ function App() {
         <Route path="/" element={<Home />} />
         <Route path="/register" element={<Register />} />
         <Route path="/login" element={<Login />} />
+        <Route path="/contact-us" element={<Contact />} />
+        <Route path="/admin/dashboard" element={<AdminDashboard />} />
       </Routes>
     </>
   );

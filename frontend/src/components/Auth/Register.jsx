@@ -8,7 +8,7 @@ import {
   Typography,
 } from "@mui/material";
 import { useState } from "react";
-import toast from "react-hot-toast";
+import { toast } from "react-hot-toast";
 import { Link } from "react-router-dom";
 import { useAuth } from "../../Hooks/useAuth";
 export default function Register() {
@@ -21,17 +21,19 @@ export default function Register() {
     password: "",
     confirmPassword: "",
   });
+  // debug
 
   const handleSubmit = () => {
     // register logic
-    register(); //call the function
+
+    register({ userData }); // call the function
     // reset
-    setUserData({
-      name: "",
-      email: "",
-      password: "",
-      confirmPassword: "",
-    });
+    // setUserData({
+    //   name: "",
+    //   email: "",
+    //   password: "",
+    //   confirmPassword: "",
+    // });
   };
 
   return (
@@ -55,6 +57,7 @@ export default function Register() {
             label="Enter Your Name"
             value={userData.name}
             onChange={(e) => setUserData({ ...userData, name: e.target.value })}
+            required
           />
           <TextField
             label="Enter Your Email"
@@ -63,6 +66,7 @@ export default function Register() {
             onChange={(e) =>
               setUserData({ ...userData, email: e.target.value })
             }
+            required
           />
           <TextField
             label="Enter Your Password"
@@ -71,6 +75,7 @@ export default function Register() {
             onChange={(e) =>
               setUserData({ ...userData, password: e.target.value })
             }
+            required
           />
           <TextField
             label="Confirm Your  Password"
@@ -79,8 +84,13 @@ export default function Register() {
             onChange={(e) =>
               setUserData({ ...userData, confirmPassword: e.target.value })
             }
+            required
           />
-          <Button variant="contained" onClick={() => handleSubmit()}>
+          <Button
+            type="submit"
+            variant="contained"
+            onClick={() => handleSubmit()}
+          >
             Register
           </Button>
           <Box>

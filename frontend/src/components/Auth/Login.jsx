@@ -8,8 +8,20 @@ import {
   Typography,
 } from "@mui/material";
 import { Link } from "react-router-dom";
+import { useAuth } from "../../Hooks/useAuth";
+import { useState } from "react";
 
 export default function Login() {
+  const { login } = useAuth();
+  const [userData, setUserData] = useState({
+    // init values
+
+    email: "",
+    password: "",
+  });
+  const handleLogin = () => {
+    login(userData);
+  };
   return (
     <>
       <Container sx={{ my: "auto" }}>
@@ -27,9 +39,27 @@ export default function Login() {
           <Divider>Continue your journy</Divider>
 
           {/* inputs */}
-          <TextField label="Enter Your Email" type="email" />
-          <TextField label="Enter Your Password" type="password" />
-          <Button variant="contained">Login</Button>
+          <TextField
+            label="Enter Your Email"
+            type="email"
+            value={userData.email}
+            onChange={(e) =>
+              setUserData({ ...userData, email: e.target.value })
+            }
+            required
+          />
+          <TextField
+            label="Enter Your Password"
+            type="password"
+            value={userData.password}
+            onChange={(e) =>
+              setUserData({ ...userData, password: e.target.value })
+            }
+            required
+          />
+          <Button variant="contained" onClick={() => handleLogin()}>
+            Login
+          </Button>
           <Box>
             <Typography>
               You dont have account?

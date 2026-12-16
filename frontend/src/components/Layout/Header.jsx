@@ -55,6 +55,10 @@ export default function Header() {
               }}
             >
               <MenuItem onClick={() => navigate("/")}>Home</MenuItem>
+              <MenuItem onClick={() => navigate("/login")}>Login</MenuItem>
+              <MenuItem onClick={() => navigate("/register")}>
+                Register
+              </MenuItem>
               <MenuItem>Products</MenuItem>
               <MenuItem>Menu</MenuItem>
               {/* use the route */}
