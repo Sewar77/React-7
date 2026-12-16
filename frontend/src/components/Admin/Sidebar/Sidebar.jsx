@@ -9,7 +9,7 @@ import ExtensionIcon from "@mui/icons-material/Extension";
 import LogoutIcon from "@mui/icons-material/Logout";
 import PersonIcon from "@mui/icons-material/Person";
 import ReorderIcon from "@mui/icons-material/Reorder";
-export default function Sidebar() {
+export default function Sidebar({ isOpen, handleToggle }) {
   const { logout } = useAuth();
   const navigate = useNavigate();
   return (
@@ -17,44 +17,86 @@ export default function Sidebar() {
       <Box
         sx={{
           position: "fixed",
-          width: open ? "300px" : "70px",
+          width: isOpen ? "300px" : "90px",
           bgcolor: "#301934",
           height: "100vh",
           overflowY: "scroll",
           color: "white",
-          fontSize: open ? "24px" : "30px",
+          fontSize: "24px",
           fontWeight: "bold",
-          textAlign: open ? "left" : "center",
+          textAlign: isOpen ? "left" : "center",
         }}
       >
-        <Button>
+        <Button onClick={() => handleToggle()}>
           <ReorderIcon />
         </Button>
         <List>
+          {isOpen && (
+            <ListItem>
+              <ListItemButton onClick={() => navigate("/admin/dashboard")}>
+                Dashboard
+              </ListItemButton>
+            </ListItem>
+          )}
           <ListItem>
-            <ListItemButton onClick={() => navigate("/admin/dashboard")}>
-              Dashboard
-            </ListItemButton>
+            {isOpen ? (
+              <>
+                <CategoryIcon />
+                <ListItemButton>Manage Categories</ListItemButton>
+              </>
+            ) : (
+              <>
+                <CategoryIcon />
+              </>
+            )}
           </ListItem>
           <ListItem>
-            <CategoryIcon />
-            <ListItemButton>Manage Categories</ListItemButton>
+            {isOpen ? (
+              <>
+                <ExtensionIcon />
+                <ListItemButton>Manage Products</ListItemButton>
+              </>
+            ) : (
+              <>
+                <ExtensionIcon />
+              </>
+            )}
           </ListItem>
           <ListItem>
-            <ExtensionIcon />
-            <ListItemButton>Manage Products</ListItemButton>
+            {isOpen ? (
+              <>
+                <MessageIcon />
+                <ListItemButton>Manage Messages</ListItemButton>
+              </>
+            ) : (
+              <>
+                <MessageIcon />
+              </>
+            )}
           </ListItem>
           <ListItem>
-            <MessageIcon />
-            <ListItemButton>Manage Messages</ListItemButton>
+            {isOpen ? (
+              <>
+                <PersonIcon />
+                <ListItemButton>Manage Profile</ListItemButton>
+              </>
+            ) : (
+              <>
+                <PersonIcon />
+              </>
+            )}
           </ListItem>
           <ListItem>
-            <PersonIcon />
-            <ListItemButton>Manage Profile</ListItemButton>
-          </ListItem>
-          <ListItem>
-            <LogoutIcon />
-            <ListItemButton onClick={() => logout()}>Logout</ListItemButton>
+            {isOpen ? (
+              <>
+                <LogoutIcon />
+                <ListItemButton onClick={() => logout()}>Logout</ListItemButton>
+              </>
+            ) : (
+              <>
+                <LogoutIcon />
+              </>
+            )}
           </ListItem>
         </List>
       </Box>

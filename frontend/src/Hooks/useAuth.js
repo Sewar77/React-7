@@ -74,7 +74,7 @@ export const useAuth = () => {
         // 5- save
     };
 
-    const login = async ({ email, password }) => {
+    const login = ({ email, password }) => {
         try {
             if (!email || !password) {
                 toast.error("please fill all fields!");
@@ -104,12 +104,11 @@ export const useAuth = () => {
         } catch (error) {
             toast.error(error);
             console.log(error);
-            return;
             // syntax error
             // api error
         }
     };
-    const logout = async () => {
+    const logout = () => {
         try {
             localStorage.removeItem("currentUser");
             toast.success("logout successfully");
