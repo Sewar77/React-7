@@ -9,6 +9,7 @@ import ExtensionIcon from "@mui/icons-material/Extension";
 import LogoutIcon from "@mui/icons-material/Logout";
 import PersonIcon from "@mui/icons-material/Person";
 import ReorderIcon from "@mui/icons-material/Reorder";
+import PeopleIcon from "@mui/icons-material/People";
 export default function Sidebar({ isOpen, handleToggle }) {
   const { logout } = useAuth();
   const navigate = useNavigate();
@@ -38,6 +39,20 @@ export default function Sidebar({ isOpen, handleToggle }) {
               </ListItemButton>
             </ListItem>
           )}
+          <ListItem>
+            {isOpen ? (
+              <>
+                <PeopleIcon />
+                <ListItemButton onClick={() => navigate("/admin/manage/users")}>
+                  Manage Users
+                </ListItemButton>
+              </>
+            ) : (
+              <>
+                <PeopleIcon />
+              </>
+            )}
+          </ListItem>
           <ListItem>
             {isOpen ? (
               <>

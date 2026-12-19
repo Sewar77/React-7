@@ -7,6 +7,7 @@ import Contact from "./components/Contact/Contact";
 import AdminDashboard from "./components/Admin/AdminDashboard";
 import AdminLayout from "./components/Admin/AdminLayout";
 import Sidebar from "./components/Admin/Sidebar/Sidebar";
+import ManageUsers from "./components/Admin/Manage/Users/ManageUsers";
 function App() {
   return (
     <>
@@ -20,7 +21,8 @@ function App() {
 
         {/* admin routes */}
         <Route path="/admin" element={<AdminLayout />}>
-          <Route path="dashboard" element={<AdminDashboard />} />
+          <Route index path="dashboard" element={<AdminDashboard />} />
+          <Route path="manage/users" element={<ManageUsers />} />
         </Route>
       </Routes>
     </>
