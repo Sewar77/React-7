@@ -8,6 +8,7 @@ import AdminDashboard from "./components/Admin/AdminDashboard";
 import AdminLayout from "./components/Admin/AdminLayout";
 import Sidebar from "./components/Admin/Sidebar/Sidebar";
 import ManageUsers from "./components/Admin/Manage/Users/ManageUsers";
+import ManageProducts from "./components/Admin/Manage/Products/ManageProducts";
 function App() {
   return (
     <>
@@ -23,6 +24,7 @@ function App() {
         <Route path="/admin" element={<AdminLayout />}>
           <Route index path="dashboard" element={<AdminDashboard />} />
           <Route path="manage/users" element={<ManageUsers />} />
+          <Route path="manage/products" element={<ManageProducts />} />
         </Route>
       </Routes>
     </>

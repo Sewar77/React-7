@@ -56,20 +56,12 @@ export default function Sidebar({ isOpen, handleToggle }) {
           <ListItem>
             {isOpen ? (
               <>
-                <CategoryIcon />
-                <ListItemButton>Manage Categories</ListItemButton>
-              </>
-            ) : (
-              <>
-                <CategoryIcon />
-              </>
-            )}
-          </ListItem>
-          <ListItem>
-            {isOpen ? (
-              <>
                 <ExtensionIcon />
-                <ListItemButton>Manage Products</ListItemButton>
+                <ListItemButton
+                  onClick={() => navigate("/admin/manage/products")}
+                >
+                  Manage Products
+                </ListItemButton>
               </>
             ) : (
               <>

@@ -74,6 +74,9 @@ export const useUsers = () => {
     const updateUserRole = (id, newRole) => {
         // always the edit function takes id and new data
         try {
+            if (!newRole) {
+                newRole = "user"
+            }
             const newUsers = users.map((user) =>
                 user.id === id ? { ...user, role: newRole } : user,
             );
