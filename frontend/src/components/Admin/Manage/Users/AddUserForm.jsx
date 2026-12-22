@@ -14,18 +14,19 @@ import {
 import { useState } from "react";
 import { toast } from "react-hot-toast";
 import { Link } from "react-router-dom";
+import { useAuth } from "../../../../Hooks/useAuth";
 import { useUsers } from "../../../../Hooks/useUsers";
 export default function AddUserForm({ setOpenAddForm }) {
-  const { addUser } = useUsers();
+  const { addNewUser } = useUsers();
   const [userData, setUserData] = useState({
     name: "sewar",
-    email: "test@user.com",
+    email: "test@.com",
     password: "Sewar77@",
-    role: "user",
+    role: "",
   });
 
   const handleSubmit = () => {
-    addUser({ userData });
+    addNewUser({ userData });
     setOpenAddForm(false);
   };
 
@@ -41,8 +42,7 @@ export default function AddUserForm({ setOpenAddForm }) {
             p: 4,
           }}
         >
-          <Typography variant="h4">Add User</Typography>
-
+          <Typography variant="h2">Add New User</Typography>
           <TextField
             label="Enter User Name"
             value={userData.name}
@@ -70,16 +70,17 @@ export default function AddUserForm({ setOpenAddForm }) {
           <FormControl fullWidth>
             <InputLabel>Role</InputLabel>
             <Select
-              label="Role"
               value={userData.role}
+              label="Role"
               onChange={(e) =>
                 setUserData({ ...userData, role: e.target.value })
               }
             >
-              <MenuItem value={"admin"}>Admin</MenuItem>
               <MenuItem value={"user"}>User</MenuItem>
+              <MenuItem value={"admin"}>Admin</MenuItem>
             </Select>
           </FormControl>
+
           <Button
             type="submit"
             variant="contained"
