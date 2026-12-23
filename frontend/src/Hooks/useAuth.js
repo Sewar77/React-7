@@ -10,7 +10,7 @@ export const useAuth = () => {
     // group of data is [] => users
     // one data is {} => user
 
-    const [currentUser, setCurrentUser] = useState(
+    const [currentUser, setCurrentUser] = useState(() =>
         JSON.parse(localStorage.getItem("currentUser")) || {},
     );
     const navigate = useNavigate()
@@ -97,7 +97,7 @@ export const useAuth = () => {
             //check role, if role is user, go to user pages.
             // if role is admin, go to admin dashboard.
             if (isExsit.role === "user") {
-                navigate("/home");
+                navigate("/");
             } else if (isExsit.role === "admin") {
                 navigate("/admin/dashboard");
             }
@@ -123,5 +123,5 @@ export const useAuth = () => {
         }
     };
 
-    return { register, login, logout };
+    return { register, login, logout, currentUser };
 };

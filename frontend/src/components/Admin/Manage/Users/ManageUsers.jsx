@@ -23,28 +23,21 @@ import PersonAddAlt1Icon from "@mui/icons-material/PersonAddAlt1";
 import { useState } from "react";
 import AddUserForm from "./AddUserForm";
 export default function ManageUsers() {
+  // hook
   const { users, deleteUser, updateUserRole } = useUsers();
-  // console.log(users); // [] => map inside jsx
+  // state to open add form
   const [openAddForm, setOpenAddForm] = useState(false);
+  // state o delete
   const [openModalConfirmDelete, setOpenModalConfirmDelete] = useState(false);
   const [userIdToDelet, setUserIdToDelete] = useState(null);
+  // state for edit
   const [userIdtoUpdate, setUserIdtoUpdate] = useState(null);
-  console.log(userIdtoUpdate);
   const [newRole, setNewRole] = useState("");
   const handleSaveUpdate = () => {
     updateUserRole(userIdtoUpdate, newRole);
     setUserIdtoUpdate(null);
     setNewRole("");
   };
-  {
-    /* 
-            read users => done
-            update users
-            delete => done
-            add user => done
-            CRUD => create-read-update-delete
-            */
-  }
   return (
     <>
       <Box>
@@ -184,7 +177,7 @@ export default function ManageUsers() {
           <Typography variant="h6" component="h2">
             Confirm Delete
           </Typography>
-          <Typography sx={{ mt: 2 }}>
+          <Typography variant="" sx={{ mt: 2 }}>
             Are You Sure You Want to Delete This User?
           </Typography>
           <Button

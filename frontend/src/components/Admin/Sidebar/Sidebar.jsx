@@ -85,7 +85,23 @@ export default function Sidebar({ isOpen, handleToggle }) {
             {isOpen ? (
               <>
                 <PersonIcon />
-                <ListItemButton>Manage Profile</ListItemButton>
+                <ListItemButton onClick={() => navigate("/admin/profile")}>
+                  Manage Profile
+                </ListItemButton>
+              </>
+            ) : (
+              <>
+                <PersonIcon />
+              </>
+            )}
+          </ListItem>
+          <ListItem>
+            {isOpen ? (
+              <>
+                <PersonIcon />
+                <ListItemButton onClick={() => navigate("/")}>
+                  View Website
+                </ListItemButton>
               </>
             ) : (
               <>

@@ -7,8 +7,12 @@ import {
   Typography,
 } from "@mui/material";
 import { useNavigate } from "react-router-dom";
+import { useAuth } from "../../Hooks/useAuth";
 export default function Header() {
   const navigate = useNavigate();
+  const { currentUser } = useAuth();
+  console.log(currentUser);
+
   return (
     <>
       <AppBar
@@ -54,11 +58,29 @@ export default function Header() {
                 p: 2,
               }}
             >
+              {currentUser.role === "admin" && (
+                <MenuItem onClick={() => navigate("/admin/dashboard")}>
+                  Dashboard
+                </MenuItem>
+              )}
               <MenuItem onClick={() => navigate("/")}>Home</MenuItem>
-              <MenuItem onClick={() => navigate("/login")}>Login</MenuItem>
-              <MenuItem onClick={() => navigate("/register")}>
-                Register
-              </MenuItem>
+              {Object.keys(currentUser).length === 0 ? (
+                <>
+                  <MenuItem onClick={() => navigate("/login")}>Login</MenuItem>
+                  <MenuItem onClick={() => navigate("/register")}>
+                    Register
+                  </MenuItem>
+                </>
+              ) : (
+                <>
+                  {" "}
+                  <MenuItem onClick={() => navigate("/login")}>Logout</MenuItem>
+                  <MenuItem onClick={() => navigate("/login")}>Cart</MenuItem>
+                  <MenuItem onClick={() => navigate("/profile")}>
+                    Profile
+                  </MenuItem>
+                </>
+              )}
               <MenuItem>Products</MenuItem>
               <MenuItem>Menu</MenuItem>
               {/* use the route */}

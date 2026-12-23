@@ -9,6 +9,7 @@ import AdminLayout from "./components/Admin/AdminLayout";
 import Sidebar from "./components/Admin/Sidebar/Sidebar";
 import ManageUsers from "./components/Admin/Manage/Users/ManageUsers";
 import ManageProducts from "./components/Admin/Manage/Products/ManageProducts";
+import Profile from "./components/Profile/Profile";
 function App() {
   return (
     <>
@@ -19,12 +20,14 @@ function App() {
         <Route path="/register" element={<Register />} />
         <Route path="/login" element={<Login />} />
         <Route path="/contact-us" element={<Contact />} />
+        <Route path="/profile" element={<Profile />} />
 
         {/* admin routes */}
         <Route path="/admin" element={<AdminLayout />}>
           <Route index path="dashboard" element={<AdminDashboard />} />
           <Route path="manage/users" element={<ManageUsers />} />
           <Route path="manage/products" element={<ManageProducts />} />
+          <Route path="profile" element={<Profile />} />
         </Route>
       </Routes>
     </>
