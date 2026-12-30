@@ -73,7 +73,11 @@ export default function Sidebar({ isOpen, handleToggle }) {
             {isOpen ? (
               <>
                 <MessageIcon />
-                <ListItemButton>Manage Messages</ListItemButton>
+                <ListItemButton
+                  onClick={() => navigate("/admin/manage/messages")}
+                >
+                  Manage Messages
+                </ListItemButton>
               </>
             ) : (
               <>

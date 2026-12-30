@@ -10,6 +10,7 @@ import Sidebar from "./components/Admin/Sidebar/Sidebar";
 import ManageUsers from "./components/Admin/Manage/Users/ManageUsers";
 import ManageProducts from "./components/Admin/Manage/Products/ManageProducts";
 import Profile from "./components/Profile/Profile";
+import ManageMessages from "./components/Admin/Manage/Messages/ManageMessages";
 function App() {
   return (
     <>
@@ -27,6 +28,7 @@ function App() {
           <Route index path="dashboard" element={<AdminDashboard />} />
           <Route path="manage/users" element={<ManageUsers />} />
           <Route path="manage/products" element={<ManageProducts />} />
+          <Route path="manage/messages" element={<ManageMessages />} />
           <Route path="profile" element={<Profile />} />
         </Route>
       </Routes>
