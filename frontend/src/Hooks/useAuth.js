@@ -13,13 +13,7 @@ export const useAuth = () => {
     const [users, setUsers] = useState(JSON.parse(localStorage.getItem("users")) || []);
     // group of data is [] => users
     // one data is {} => user
-    const admin = {
-        name: "admin",
-        email: "admin@admin.com",
-        password: "Sewar77@",
-        role: "admin", // default admin
-        id: Date.now()
-    }
+
     const [currentUser, setCurrentUser] = useState(() =>
         JSON.parse(localStorage.getItem("currentUser")) || {},
     );
@@ -73,6 +67,13 @@ export const useAuth = () => {
             email: userData.email,
             password: userData.password,
             role: "user", // default admin
+            id: Date.now()
+        }
+        const admin = {
+            name: "admin",
+            email: "admin@admin.com",
+            password: "Sewar77@",
+            role: "admin", // default admin
             id: Date.now()
         }
         setUsers([...users, admin])
