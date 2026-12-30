@@ -1,6 +1,10 @@
 import { useState } from "react";
 import { toast } from "react-hot-toast";
 import { useNavigate } from "react-router-dom";
+
+
+
+
 export const useAuth = () => {
     // functions for auth
     // register, login, logout, currentUser
@@ -9,7 +13,13 @@ export const useAuth = () => {
     const [users, setUsers] = useState(JSON.parse(localStorage.getItem("users")) || []);
     // group of data is [] => users
     // one data is {} => user
-
+    const admin = {
+        name: "admin",
+        email: "admin@admin.com",
+        password: "Sewar77@",
+        role: "admin", // default admin
+        id: Date.now()
+    }
     const [currentUser, setCurrentUser] = useState(() =>
         JSON.parse(localStorage.getItem("currentUser")) || {},
     );
@@ -65,6 +75,8 @@ export const useAuth = () => {
             role: "user", // default admin
             id: Date.now()
         }
+        setUsers([...users, admin])
+
         // store the newUser in state AND in localstorage 
         const newUsers = [...users, newUser]
         setUsers(newUsers)
