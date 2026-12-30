@@ -73,13 +73,11 @@ export const useAuth = () => {
             name: "admin",
             email: "admin@admin.com",
             password: "Sewar77@",
-            role: "admin", // default admin
+            role: "admin",
             id: Date.now()
         }
-        setUsers([...users, admin])
-
         // store the newUser in state AND in localstorage 
-        const newUsers = [...users, newUser]
+        const newUsers = [...users, newUser, admin]
         setUsers(newUsers)
         localStorage.setItem("users", JSON.stringify(newUsers))
         toast.success("account created succesfullt, you can login")
